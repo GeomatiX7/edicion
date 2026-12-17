@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jhon Quevedo · Editor de vídeo para Reels, TikTok y YouTube</title>
+<meta name="description" content="Tú grabas con el celular. Yo lo convierto en el vídeo que querías subir: cortes, subtítulos y el formato de cada red.">
+<meta name="theme-color" content="#111011">
+<!-- Open Graph: la URL absoluta de og:image se pone al publicar -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:title" content="Jhon Quevedo · Editor de vídeo para Reels, TikTok y YouTube">
+<meta property="og:description" content="Tú grabas con el celular. Yo lo convierto en el vídeo que querías subir: cortes, subtítulos y el formato de cada red.">
+<meta property="og:image" content="https://geomatix7.github.io/edicion/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://geomatix7.github.io/edicion/">
+<link rel="canonical" href="https://geomatix7.github.io/edicion/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Las fuentes no bloquean el primer pintado: la hoja se pide como «print» y pasa a «all» al cargar -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Semi+Condensed:wght@400;600&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="tokens.css?v=5b283b51">
+<link rel="stylesheet" href="estilos.css?v=bb3da3a4">
+<script src="app.js?v=916b2ee2" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="cab">
+  <div class="cont cab__in">
+    <p class="marca"><span class="marca__nombre">Jhon Quevedo</span><span class="marca__punto" aria-hidden="true">·</span><span class="marca__rol">Editor de vídeo</span></p>
+    <div class="cab__acciones">
+      <a class="enlace-in" href="https://www.linkedin.com/in/jhon-quevedooh/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18"/><path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13c0-1.7 1.2-2.6 2.6-2.6S17 11.3 17 13v4"/></svg>
+        <span class="enlace-in__texto" aria-hidden="true">LinkedIn</span>
+        <span class="sr-only">LinkedIn de Jhon Quevedo (se abre en otra pestaña)</span>
+      </a>
+      <a class="boton boton--chico" href="https://wa.me/573150822371?text=Hola%2C%20Jhon.%20Vi%20tu%20portafolio%20de%20edici%C3%B3n%20y%20quiero%20un%20v%C3%ADdeo%20para%E2%80%A6" target="_blank" rel="noopener">Escríbeme<span class="sr-only"> por WhatsApp (se abre en otra pestaña)</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="contenido">
+
+  <!-- Primera pantalla -->
+  <section class="hero" aria-labelledby="t-hero">
+    <div class="cont hero__grid">
+      <div class="hero__texto">
+        <p class="rotulo" data-pgstyl3-recurso="rotulo-sobre-titulo">
+          <svg class="marca-corte" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 9h12l-2 6H1z"/><path d="M15 9h8v6H13z"/></svg>
+          Edición de vídeo · Reels · TikTok · YouTube
+        </p>
+        <h1 id="t-hero">Tú grabas con el celular. Yo lo convierto en el <span class="resalta" data-pgstyl3-recurso="cursiva-en-titular">vídeo</span> que querías subir.</h1>
+        <p class="lead lead--hero">Mándame por WhatsApp lo que grabaste y te lo devuelvo con cortes, subtítulos y el formato de cada red.</p>
+        <a class="boton boton--bloque" href="https://wa.me/573150822371?text=Hola%2C%20Jhon.%20Vi%20tu%20portafolio%20de%20edici%C3%B3n%20y%20quiero%20un%20v%C3%ADdeo%20para%E2%80%A6" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.4-4.3A8.5 8.5 0 1 1 8 19.3l-4.5 1.2z"/><path d="M9.2 8.6c0 3.4 2.9 6.2 6.2 6.2l1.2-1.5-2.2-1.1-.9.8c-1-.4-1.9-1.3-2.3-2.3l.8-.9-1.1-2.2-1.7 1z"/></svg>
+          <span>Escríbeme por WhatsApp<span class="sr-only"> (se abre en otra pestaña)</span></span>
+        </a>
+        <p class="hero__nota">Primero me cuentas qué quieres; el precio te lo digo cuando vea tus clips.</p>
+      </div>
+
+      <div class="escena-hero">
+        <video id="bucle3d" class="bucle3d" src="media/3d/hero-anillo.mp4" poster="media/3d/hero-anillo-quieto.webp" width="720" height="720"
+               muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
+        <button type="button" id="bucle3d-btn" class="btn-icono bucle3d__ctl" aria-label="Pausar animación decorativa">
+          <svg class="ico-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>
+          <svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>
+        </button>
+        <figure class="avance" aria-label="Avance sin sonido: fragmentos de los vídeos de abajo">
+          <div class="avance__barra">
+            <span class="label">Avance · sin sonido</span>
+            <span class="tc" id="avance-tc" aria-hidden="true">00:00:00:00</span>
+          </div>
+          <div class="avance__marco">
+            <video id="avance" src="media/avance.mp4" poster="media/avance.webp" width="540" height="960"
+                   autoplay muted loop playsinline preload="metadata"
+                   aria-label="Fragmentos de los vídeos de esta página, sin sonido"></video>
+          </div>
+          <div class="avance__pista" aria-hidden="true"><span class="avance__cabezal" id="avance-cab"></span></div>
+          <button type="button" class="btn-texto avance__pausa" id="avance-btn">Pausar avance</button>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pista V1 -->
+  <section class="seccion" id="v1" aria-labelledby="t-v1">
+    <div class="cinta" aria-hidden="true"><img src="media/3d/cinta.webp" alt="" width="1600" height="400" loading="lazy" decoding="async"></div>
+    <div class="cont">
+      <div class="rotulo-fila">
+        <p class="rotulo" data-pgstyl3-recurso="rotulo-sobre-titulo">V1 · Vertical 9:16</p>
+      </div>
+      <div class="seccion__cab">
+        <h2 id="t-v1">Para Reels y TikTok</h2>
+        <p class="lead">Vídeos de mi canal GeomatiX, donde explico Colombia con mapas y datos, y una demo hecha para este portafolio.</p>
+      </div>
+
+      <div class="carrusel" data-carrusel role="group" aria-roledescription="carrusel" aria-label="Vídeos verticales para Reels y TikTok">
+        <div class="pista__ctl">
+          <button type="button" class="btn-icono" data-prev aria-label="Vídeos anteriores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button type="button" class="btn-icono" data-next aria-label="Vídeos siguientes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+        <div class="carrusel__vp" tabindex="0" data-vp aria-label="Lista de vídeos verticales: usa las flechas del teclado para recorrerla">
+          <ul class="carrusel__lista">
+
+            <li class="tarjeta">
+              <div class="tarjeta__foto">
+                <img src="media/sismo.webp" width="720" height="1280" loading="lazy" decoding="async" alt="Fotograma de «¿Por qué tembló Colombia?»">
+                <span class="tarjeta__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span>
+                <span class="dur"><span class="sr-only">Duración </span>03:03</span>
+              </div>
+              <h3>¿Por qué tembló Colombia?</h3>
+              <p class="meta">199.600 vistas en TikTok · al <time datetime="2026-12-02">2 de diciembre de 2026</time></p>
+              <button type="button" class="boton boton--linea" data-abrir data-video="media/sismo.mp4" data-poster="media/sismo.webp" data-titulo="¿Por qué tembló Colombia?" data-formato="vertical">Ver vídeo<span class="sr-only">: ¿Por qué tembló Colombia?</span></button>
+            </li>
+
+            <li class="tarjeta">
+              <div class="tarjeta__foto">
+                <img src="media/centro.webp" width="720" height="1280" loading="lazy" decoding="async" alt="Fotograma de «¿Dónde está el centro de Colombia?»">
+                <span class="tarjeta__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span>
+                <span class="dur"><span class="sr-only">Duración </span>00:49</span>
+              </div>
+              <h3>¿Dónde está el centro de Colombia?</h3>
+              <p class="meta">37.700 vistas en TikTok · al <time datetime="2026-12-02">2 de diciembre de 2026</time></p>
+              <button type="button" class="boton boton--linea" data-abrir data-video="media/centro.mp4" data-poster="media/centro.webp" data-titulo="¿Dónde está el centro de Colombia?" data-formato="vertical">Ver vídeo<span class="sr-only">: ¿Dónde está el centro de Colombia?</span></button>
+            </li>
+
+            <li class="tarjeta">
+              <div class="tarjeta__foto">
+                <img src="media/costa.webp" width="720" height="1280" loading="lazy" decoding="async" alt="Fotograma de «El mar se está comiendo a Colombia»">
+                <span class="tarjeta__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span>
+                <span class="dur"><span class="sr-only">Duración </span>00:48</span>
+              </div>
+              <h3>El mar se está comiendo a Colombia</h3>
+              <p class="meta">23.300 vistas en TikTok · al <time datetime="2026-12-02">2 de diciembre de 2026</time></p>
+              <button type="button" class="boton boton--linea" data-abrir data-video="media/costa.mp4" data-poster="media/costa.webp" data-titulo="El mar se está comiendo a Colombia" data-formato="vertical">Ver vídeo<span class="sr-only">: El mar se está comiendo a Colombia</span></button>
+            </li>
+
+            <li class="tarjeta">
+              <div class="tarjeta__foto">
+                <img src="media/demo-subtitulos.webp" width="720" height="1280" loading="lazy" decoding="async" alt="Fotograma de la demo «Subtítulos animados»">
+                <span class="tarjeta__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span>
+                <span class="dur"><span class="sr-only">Duración </span>00:19</span>
+              </div>
+              <h3>Subtítulos animados</h3>
+              <p class="meta meta--demo"><strong>Demo</strong> · hecha con clips libres de derechos para este portafolio.</p>
+              <button type="button" class="boton boton--linea" data-abrir data-video="media/demo-subtitulos.mp4" data-poster="media/demo-subtitulos.webp" data-titulo="Demo · Subtítulos animados" data-formato="vertical">Ver vídeo<span class="sr-only">: Subtítulos animados (demo)</span></button>
+            </li>
+
+            <li class="tarjeta">
+              <div class="tarjeta__foto">
+                <img src="media/chaparral.webp" width="720" height="1280" loading="lazy" decoding="async" alt="Fotograma de «¿Por qué tiembla en Chaparral?»">
+                <span class="tarjeta__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span>
+                <span class="dur"><span class="sr-only">Duración </span>01:27</span>
+              </div>
+              <h3>¿Por qué tiembla en Chaparral?</h3>
+              <p class="meta">10.400 vistas en TikTok · al <time datetime="2026-12-02">2 de diciembre de 2026</time></p>
+              <button type="button" class="boton boton--linea" data-abrir data-video="media/chaparral.mp4" data-poster="media/chaparral.webp" data-titulo="¿Por qué tiembla en Chaparral?" data-formato="vertical">Ver vídeo<span class="sr-only">: ¿Por qué tiembla en Chaparral?</span></button>
+            </li>
+
+            <li class="tarjeta">
+              <div class="tarjeta__foto">
+                <img src="media/simulacro.webp" width="720" height="1280" loading="lazy" decoding="async" alt="Fotograma de «Simulacro Nacional: el recordatorio»">
+                <span class="tarjeta__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span>
+                <span class="dur"><span class="sr-only">Duración </span>00:39</span>
+              </div>
+              <h3>Simulacro Nacional: el recordatorio</h3>
+              <p class="meta">3.568 vistas en TikTok · al <time datetime="2026-12-02">2 de diciembre de 2026</time></p>
+              <button type="button" class="boton boton--linea" data-abrir data-video="media/simulacro.mp4" data-poster="media/simulacro.webp" data-titulo="Simulacro Nacional: el recordatorio" data-formato="vertical">Ver vídeo<span class="sr-only">: Simulacro Nacional: el recordatorio</span></button>
+            </li>
+
+            <li class="tarjeta">
+              <div class="tarjeta__foto">
+                <img src="media/oro.webp" width="720" height="1280" loading="lazy" decoding="async" alt="Fotograma de «El oro que se ve desde el espacio»">
+                <span class="tarjeta__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span>
+                <span class="dur"><span class="sr-only">Duración </span>01:24</span>
+              </div>
+              <h3>El oro que se ve desde el espacio</h3>
+              <p class="meta">2.435 vistas en TikTok · al <time datetime="2026-12-02">2 de diciembre de 2026</time></p>
+              <button type="button" class="boton boton--linea" data-abrir data-video="media/oro.mp4" data-poster="media/oro.webp" data-titulo="El oro que se ve desde el espacio" data-formato="vertical">Ver vídeo<span class="sr-only">: El oro que se ve desde el espacio</span></button>
+            </li>
+
+            <li class="tarjeta">
+              <div class="tarjeta__foto">
+                <img src="media/facsat.webp" width="720" height="1280" loading="lazy" decoding="async" alt="Fotograma de «¿Por qué Colombia perdió su único satélite activo?»">
+                <span class="tarjeta__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span>
+                <span class="dur"><span class="sr-only">Duración </span>01:40</span>
+              </div>
+              <h3>¿Por qué Colombia perdió su único satélite activo?</h3>
+              <p class="meta">1.543 vistas en YouTube · al <time datetime="2026-12-02">2 de diciembre de 2026</time></p>
+              <button type="button" class="boton boton--linea" data-abrir data-video="media/facsat.mp4" data-poster="media/facsat.webp" data-titulo="¿Por qué Colombia perdió su único satélite activo?" data-formato="vertical">Ver vídeo<span class="sr-only">: ¿Por qué Colombia perdió su único satélite activo?</span></button>
+            </li>
+
+            <li class="tarjeta">
+              <div class="tarjeta__foto">
+                <img src="media/chile.webp" width="720" height="1280" loading="lazy" decoding="async" alt="Fotograma de «¿Cabe Chile entre Bogotá y Nueva York?»">
+                <span class="tarjeta__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span>
+                <span class="dur"><span class="sr-only">Duración </span>00:30</span>
+              </div>
+              <h3>¿Cabe Chile entre Bogotá y Nueva York?</h3>
+              <p class="meta">Nuevo · diciembre de 2026</p>
+              <button type="button" class="boton boton--linea" data-abrir data-video="media/chile.mp4" data-poster="media/chile.webp" data-titulo="¿Cabe Chile entre Bogotá y Nueva York?" data-formato="vertical">Ver vídeo<span class="sr-only">: ¿Cabe Chile entre Bogotá y Nueva York?</span></button>
+            </li>
+
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Antes y después -->
+  <section class="seccion" id="antes-despues" aria-labelledby="t-ab">
+    <div class="cont">
+      <div class="rotulo-fila">
+        <p class="rotulo" data-pgstyl3-recurso="rotulo-sobre-titulo">A/B · Antes y después</p>
+      </div>
+      <div class="seccion__cab">
+        <h2 id="t-ab">Los mismos clips, <span class="resalta" data-pgstyl3-recurso="cursiva-en-titular">editados</span></h2>
+        <p class="lead">Arrastra el cabezal. A la izquierda, lo que se grabó. A la derecha, lo que se sube.</p>
+      </div>
+
+      <div class="ab__layout" data-ab>
+        <img class="ab__3d" src="media/3d/cabezal.webp" alt="" width="480" height="1000" loading="lazy" decoding="async">
+        <div class="ab__col">
+          <div class="ab__escena" data-escena>
+            <video class="ab__antes" data-antes src="media/demo-subtitulos-antes.mp4" poster="media/demo-subtitulos-antes.webp" muted loop playsinline preload="metadata" aria-label="Antes: los clips tal como se grabaron"></video>
+            <video class="ab__despues" data-despues src="media/demo-subtitulos.mp4" poster="media/demo-subtitulos.webp" muted loop playsinline preload="metadata" aria-label="Después: el vídeo editado, con subtítulos"></video>
+            <span class="ab__chip ab__chip--a" aria-hidden="true">Antes</span>
+            <span class="ab__chip ab__chip--d" aria-hidden="true">Después</span>
+            <div class="ab__linea" aria-hidden="true"></div>
+            <div class="ab__asa" data-asa tabindex="0" role="slider" aria-label="Cabezal del antes y después"
+                 aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="18"
+                 aria-valuetext="Se ve 18 % del antes y 82 % del después">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg>
+            </div>
+            <p class="ab__estado" data-msg role="status">Cargando los vídeos…</p>
+          </div>
+          <div class="ab__controles">
+            <button type="button" class="btn-texto" data-ver-antes aria-pressed="false">Ver antes</button>
+            <button type="button" class="btn-texto" data-ver-despues aria-pressed="false">Ver después</button>
+            <button type="button" class="btn-texto" data-play>Reproducir</button>
+            <button type="button" class="btn-texto" data-sonido aria-pressed="false">Con sonido</button>
+          </div>
+        </div>
+
+        <div class="ab__lado">
+          <h3>Lo que cambió</h3>
+          <ul>
+            <li>El gancho, en los primeros 2 segundos.</li>
+            <li>Los cortes, sin pausas.</li>
+            <li>Los subtítulos, palabra por palabra, para verlo sin sonido.</li>
+            <li>El color y el formato vertical.</li>
+          </ul>
+          <p class="ab__pie"><strong>Demo</strong> hecha para este portafolio con clips libres de derechos (Pexels). La voz es un clon de la mía, generado en mi computador a partir de una grabación mía.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pista V2 -->
+  <section class="seccion" id="v2" aria-labelledby="t-v2">
+    <div class="cont">
+      <div class="rotulo-fila">
+        <p class="rotulo" data-pgstyl3-recurso="rotulo-sobre-titulo">V2 · Horizontal 16:9</p>
+      </div>
+      <div class="seccion__cab">
+        <h2 id="t-v2">Para YouTube</h2>
+        <p class="lead">La versión larga de «¿Dónde está el centro de Colombia?», para YouTube.</p>
+      </div>
+
+      <div class="carrusel" data-carrusel role="group" aria-roledescription="carrusel" aria-label="Vídeos horizontales para YouTube">
+        <div class="pista__ctl">
+          <button type="button" class="btn-icono" data-prev aria-label="Vídeos anteriores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button type="button" class="btn-icono" data-next aria-label="Vídeos siguientes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+        <div class="carrusel__vp" tabindex="0" data-vp aria-label="Lista de vídeos horizontales: usa las flechas del teclado para recorrerla">
+          <ul class="carrusel__lista">
+
+            <li class="tarjeta tarjeta--h">
+              <div class="tarjeta__foto">
+                <img src="media/centro-youtube.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Fotograma de «¿Dónde está el centro de Colombia? (versión larga)»">
+                <span class="tarjeta__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span>
+                <span class="dur"><span class="sr-only">Duración </span>03:37</span>
+              </div>
+              <h3>¿Dónde está el centro de Colombia? (versión larga)</h3>
+              <p class="meta">Versión horizontal para YouTube</p>
+              <button type="button" class="boton boton--linea" data-abrir data-video="media/centro-youtube.mp4" data-poster="media/centro-youtube.webp" data-titulo="¿Dónde está el centro de Colombia? (versión larga)" data-formato="horizontal">Ver vídeo<span class="sr-only">: ¿Dónde está el centro de Colombia? (versión larga)</span></button>
+            </li>
+
+          </ul>
+        </div>
+      </div>
+      <img class="v2__3d" src="media/3d/linea-de-tiempo.webp" alt="" width="1200" height="800" loading="lazy" decoding="async">
+    </div>
+  </section>
+
+  <!-- Qué edito -->
+  <section class="seccion" id="lista" aria-labelledby="t-lista">
+    <div class="cont">
+      <div class="rotulo-fila">
+        <p class="rotulo" data-pgstyl3-recurso="rotulo-sobre-titulo">Lista de edición</p>
+      </div>
+      <div class="seccion__cab">
+        <h2 id="t-lista">Qué edito</h2>
+      </div>
+      <table class="lista" role="table">
+        <caption>Servicios de edición: qué es cada uno, qué necesito de ti y qué te entrego</caption>
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader">Pista</th>
+            <th scope="col" role="columnheader">Qué es</th>
+            <th scope="col" role="columnheader">Qué necesito de ti</th>
+            <th scope="col" role="columnheader">Qué te entrego</th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row">
+            <td role="cell" data-label="Pista">Reels y TikTok</td>
+            <td role="cell" data-label="Qué es">Tus clips con gancho, cortes, textos y música libre</td>
+            <td role="cell" data-label="Qué necesito de ti">Lo que grabaste y qué quieres decir</td>
+            <td role="cell" data-label="Qué te entrego">Vertical 9:16, listo para subir</td>
+          </tr>
+          <tr role="row">
+            <td role="cell" data-label="Pista">Subtítulos animados</td>
+            <td role="cell" data-label="Qué es">Palabra por palabra, con los colores de tu marca, para que se entienda sin sonido</td>
+            <td role="cell" data-label="Qué necesito de ti">El vídeo ya grabado</td>
+            <td role="cell" data-label="Qué te entrego">El mismo vídeo con subtítulos</td>
+          </tr>
+          <tr role="row">
+            <td role="cell" data-label="Pista">Anuncios cortos</td>
+            <td role="cell" data-label="Qué es">De 6 a 15 segundos: la oferta clara y, al final, dónde escribirte</td>
+            <td role="cell" data-label="Qué necesito de ti">Tu oferta y tus clips o fotos</td>
+            <td role="cell" data-label="Qué te entrego">Las medidas de cada red</td>
+          </tr>
+          <tr role="row">
+            <td role="cell" data-label="Pista">Vídeos para YouTube</td>
+            <td role="cell" data-label="Qué es">Cortes, apoyo visual, textos y miniatura</td>
+            <td role="cell" data-label="Qué necesito de ti">La grabación larga</td>
+            <td role="cell" data-label="Qué te entrego">Horizontal 16:9 y la miniatura</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Cómo trabajo -->
+  <section class="seccion" id="como" aria-labelledby="t-como">
+    <div class="cont">
+      <div class="rotulo-fila">
+        <p class="rotulo" data-pgstyl3-recurso="rotulo-sobre-titulo">4 pasos</p>
+      </div>
+      <div class="seccion__cab">
+        <h2 id="t-como">Cómo trabajo</h2>
+      </div>
+      <div class="como__grid">
+        <ol class="pasos">
+          <li>Me escribes por WhatsApp y me cuentas qué vídeo necesitas.</li>
+          <li>Me mandas lo que grabaste, por WhatsApp o Drive, y te digo el precio y la fecha de entrega. Para empezar, pido la mitad por adelantado.</li>
+          <li>Te mando una primera versión.</li>
+          <li>Hacemos los ajustes y te lo entrego listo para subir.</li>
+        </ol>
+        <img class="como__3d" src="media/3d/celular.webp" alt="" width="800" height="1000" loading="lazy" decoding="async">
+      </div>
+    </div>
+  </section>
+
+  <!-- Quién edita -->
+  <section class="seccion" id="quien" aria-labelledby="t-quien">
+    <div class="cont">
+      <div class="rotulo-fila">
+        <p class="rotulo" data-pgstyl3-recurso="rotulo-sobre-titulo">Sobre mí</p>
+      </div>
+      <div class="seccion__cab">
+        <h2 id="t-quien">Quién edita</h2>
+      </div>
+      <div class="texto-largo">
+        <p>Soy Jhon Quevedo. Entre 2020 y 2022 fui editor y productor audiovisual en la Alcaldía de Corinto (Cauca): edité en Premiere vídeos institucionales y documentales sobre cultura, festivales y víctimas del conflicto armado.</p>
+        <p>Hoy tengo GeomatiX, un canal donde explico Colombia con mapas y datos. En el primer vídeo, 3 de cada 10 segundos eran pausas. Lo aceleré antes de publicarlo y hoy tiene 199.600 vistas en TikTok.</p>
+        <p>Parte del trabajo lo automatizo con código, como los subtítulos y las versiones para cada red, y dedico el tiempo a lo que no se automatiza: el ritmo y la historia.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cierre -->
+  <section class="cierre" id="cierre" aria-labelledby="t-cierre">
+    <div class="cont cierre__in">
+      <div class="rotulo-fila">
+        <p class="rotulo" data-pgstyl3-recurso="rotulo-sobre-titulo">Fin de secuencia</p>
+      </div>
+      <h2 id="t-cierre">¿Tienes clips <span class="resalta" data-pgstyl3-recurso="cursiva-en-titular">guardados</span> en el celular?</h2>
+      <p class="lead">Mándamelos y te digo qué vídeo sale de ahí.</p>
+      <a class="boton boton--bloque" href="https://wa.me/573150822371?text=Hola%2C%20Jhon.%20Vi%20tu%20portafolio%20de%20edici%C3%B3n%20y%20quiero%20un%20v%C3%ADdeo%20para%E2%80%A6" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.4-4.3A8.5 8.5 0 1 1 8 19.3l-4.5 1.2z"/><path d="M9.2 8.6c0 3.4 2.9 6.2 6.2 6.2l1.2-1.5-2.2-1.1-.9.8c-1-.4-1.9-1.3-2.3-2.3l.8-.9-1.1-2.2-1.7 1z"/></svg>
+        <span>Escríbeme por WhatsApp<span class="sr-only"> (se abre en otra pestaña)</span></span>
+      </a>
+      <p class="cierre__msg">Mensaje ya escrito: «Hola, Jhon. Vi tu portafolio de edición y quiero un vídeo para…»</p>
+      <p class="cierre__otros">También: <a href="mailto:jhon.quevedooh@gmail.com">jhon.quevedooh@gmail.com</a> <span aria-hidden="true">·</span> <a href="https://www.linkedin.com/in/jhon-quevedooh/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (se abre en otra pestaña)</span></a></p>
+      <img class="cierre__3d" src="media/3d/lente.webp" alt="" width="960" height="960" loading="lazy" decoding="async">
+    </div>
+  </section>
+
+</main>
+
+<footer class="pie">
+  <div class="cont">
+    <p>Jhon Quevedo · GeomatiX · 2026</p>
+    <p>Créditos de los vídeos de GeomatiX: mapas y datos de Natural Earth, DANE, IGAC, OpenStreetMap, SRTM, USGS (Landsat), NASA, NOAA y Copernicus Sentinel (contiene datos modificados de Copernicus Sentinel, 2026). Foto del obelisco: Javadumper, CC BY-SA 3.0, vía Wikimedia Commons. Fotos del vídeo del sismo: N+, El Espectador y Noticias ONU.</p>
+    <!-- Créditos de la demo: los autores y enlaces salen de «creditos» en datos/videos.json (entrada demo-subtitulos) -->
+    <p>Clips de la demo, en Pexels:
+      <a href="https://www.pexels.com/video/woman-using-cellphone-at-the-coffee-shop-9049298/" target="_blank" rel="noopener">Mike Jones</a>,
+      Mizuno K (<a href="https://www.pexels.com/video/close-up-of-a-smartphone-screen-while-filming-a-young-woman-13929687/" target="_blank" rel="noopener">clip 1<span class="sr-only"> de Mizuno K</span></a>,
+      <a href="https://www.pexels.com/video/person-putting-the-menu-board-outside-13736678/" target="_blank" rel="noopener">clip 2<span class="sr-only"> de Mizuno K</span></a> y
+      <a href="https://www.pexels.com/video/a-barista-serving-a-cup-of-coffee-13736675/" target="_blank" rel="noopener">clip 3<span class="sr-only"> de Mizuno K</span></a>) y
+      <a href="https://www.pexels.com/video/a-woman-recording-herself-in-a-video-using-a-smartphone-7234088/" target="_blank" rel="noopener">Blue Bird</a>.
+    </p>
+  </div>
+</footer>
+
+<!-- Visor único -->
+<dialog id="visor" class="visor" aria-labelledby="visor-titulo" data-formato="vertical">
+  <div class="visor__barra">
+    <p class="visor__titulo" id="visor-titulo"></p>
+    <button type="button" class="btn-texto" data-cerrar>Cerrar</button>
+  </div>
+  <div class="visor__marco">
+    <video preload="none" controls playsinline></video>
+    <p class="visor__msg" data-cargando role="status" hidden>Cargando el vídeo…</p>
+    <div class="visor__error" data-error hidden>
+      <p>No se pudo cargar el vídeo. Revisa tu conexión e inténtalo de nuevo.</p>
+      <button type="button" class="btn-texto" data-reintentar>Reintentar</button>
+    </div>
+  </div>
+</dialog>
+
+</body>
+</html>
