@@ -209,7 +209,7 @@ h2 {
   background: var(--fondo-seccion, var(--color-fondo));
   clip-path: polygon(0 var(--corte), 100% 0, 100% 100%, 0 100%);
 }
-#antes-despues::before, #lista::before, #quien::before, .pie::before {
+#motion::before, #v2::before, #como::before, #cierre::before {
   clip-path: polygon(0 0, 100% var(--corte), 100% 100%, 0 100%);
 }
 /* El corte se marca con una línea coral de 3 px sobre la diagonal (el coral es el corte en DESIGN.md) */
@@ -218,11 +218,12 @@ h2 {
   background: var(--color-coral);
   clip-path: polygon(0 var(--corte), 100% 0, 100% 3px, 0 calc(var(--corte) + 3px));
 }
-#antes-despues::after, #lista::after, #quien::after {
+#motion::after, #v2::after, #como::after {
   clip-path: polygon(0 0, 100% var(--corte), 100% calc(var(--corte) + 3px), 0 3px);
 }
 /* Bandas alternas con más diferencia: superficie-alta frente a fondo */
 #v1, #v2, #como { --fondo-seccion: var(--color-superficie-alta); }
+#motion { --fondo-seccion: var(--color-fondo-hondo); }
 .cierre { --fondo-seccion: var(--color-azul); }
 .pie { --fondo-seccion: var(--color-fondo-hondo); }
 .seccion { padding-block: calc(var(--corte) + var(--space-xl)) calc(var(--corte) + var(--space-lg)); }
@@ -452,6 +453,39 @@ h2 {
   #v2 .carrusel { grid-column: 1 / 7; grid-row: 1 / 4; }
   .tarjeta--h { flex-basis: min(100%, 34rem); }
   .v2__3d { grid-column: 6 / 13; grid-row: 3; width: calc(100% + 24px); max-width: 700px; margin: 0 0 0 -24px; align-self: start; }
+}
+
+/* Pista M1: piezas hechas con código. Verticales y horizontales en el mismo carril */
+#motion { overflow-x: clip; }
+.mg__fila { flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); }
+.carrusel--mg .carrusel__lista { align-items: center; }
+#motion .pista__prog span { background: var(--color-superficie-alta); }
+#motion .pista__prog span.es-vista { background: var(--color-azul-claro); }
+#motion .tarjeta:nth-child(4n+1) { --r: -1.4deg; }
+#motion .tarjeta:nth-child(4n+2) { --r: 1deg; }
+#motion .tarjeta:nth-child(4n+3) { --r: -.8deg; }
+#motion .tarjeta:nth-child(4n) { --r: 1.3deg; }
+.tarjeta--ancha { flex-basis: min(82vw, 24rem); }
+.tarjeta--ancha .tarjeta__foto { aspect-ratio: 16 / 9; }
+@media (min-width: 640px) { .tarjeta--ancha { flex-basis: 30rem; } }
+@media (min-width: 1024px) { .tarjeta--ancha { flex-basis: 34rem; } }
+/* Pausa de las vistas previas, junto a las flechas */
+.pausa-previas .ico-play { display: none; fill: currentColor; }
+.pausa-previas[aria-label^="Reproducir"] .ico-play { display: block; }
+.pausa-previas[aria-label^="Reproducir"] .ico-pausa { display: none; }
+.tarjeta__foto picture { display: contents; }
+@media (max-width: 639px) {
+  #motion .carrusel__vp { scroll-padding-left: 0; }
+  #motion .tarjeta { scroll-snap-align: center; }
+  /* La gráfica tiene versión vertical: en celular la tarjeta es como las demás verticales */
+  #motion .tarjeta--giro { flex-basis: var(--ancho-tarjeta); }
+  .tarjeta--giro .tarjeta__foto { aspect-ratio: 9 / 16; }
+}
+
+/* Cabezal de la vista previa: cuánto va del vídeo */
+.tarjeta__avance {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 4px; z-index: 1;
+  background: var(--color-azul-claro); transform: scaleX(0); transform-origin: left; pointer-events: none;
 }
 
 /* Antes y después */
@@ -736,6 +770,7 @@ h2 {
 @keyframes tarjeta-entra { from { rotate: min(var(--r) + 4deg, 3deg); } }
 @keyframes numeral-luz { from { opacity: 0; } to { opacity: 1; } }
 @keyframes lente-gira { from { rotate: -8deg; } to { rotate: 8deg; } }
+@keyframes foto-asienta { from { transform: scale(1.16); } to { transform: scale(1); } }
 @media (prefers-reduced-motion: no-preference) {
   .hero .resalta::before { animation: pinta 700ms 350ms cubic-bezier(.65, 0, .35, 1) both; }
   .visor[open] { animation: visor-entra 180ms ease-out; }
@@ -754,6 +789,11 @@ h2 {
     .pasos li { view-timeline-name: --paso; }
     .pasos li::after { animation: numeral-luz linear both; animation-timeline: --paso; animation-range: entry 0% entry 100%; }
     .cierre__3d { animation: lente-gira linear both; animation-timeline: view(); }
+    /* Las fotos se asientan con el desplazamiento, nunca solas */
+    #motion { view-timeline: --mg block; }
+    #v1 { view-timeline: --v1 block; }
+    #motion .tarjeta__foto img { animation: foto-asienta linear both; animation-timeline: --mg; animation-range: entry 0% cover 45%; }
+    #v1 .tarjeta__foto img { animation: foto-asienta linear both; animation-timeline: --v1; animation-range: entry 0% cover 40%; }
   }
 }
 

@@ -45,13 +45,17 @@
   const consulta = (q) => (typeof matchMedia === 'function' ? matchMedia(q) : null);
   const cumple = (q) => { const m = consulta(q); return !!(m && m.matches); };
 
-  // Ahorro de datos o red muy lenta: no se baja ningún vídeo que la persona no pida.
+  // En pantallas angostas algunas piezas tienen su versión vertical (data-video-estrecho, data-poster-estrecho...).
+  const angosta = () => cumple('(max-width: 639px)');
+  const dato = (b, nombre) => (angosta() && b.getAttribute(`data-${nombre}-estrecho`)) || b.getAttribute(`data-${nombre}`);
+
+  // Ahorro de datos o red muy lenta: no se baja ningún video que la persona no pida.
   const pocosDatos = () => {
     const c = typeof navigator !== 'undefined' && navigator.connection;
     return !!(c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ''))) || cumple('(prefers-reduced-data: reduce)');
   };
 
-  /* Vídeo que corre solo: solo mientras se ve, con la pestaña activa y si nadie lo ha pausado.
+  /* Video que corre solo: solo mientras se ve, con la pestaña activa y si nadie lo ha pausado.
      Con «parado» no arranca hasta que la persona lo pida. */
   function correrMientrasSeVe(v, { parado = false, alFallar } = {}) {
     let visible = !hayObservador();
@@ -112,7 +116,7 @@
     };
     v.addEventListener('play', etiqueta);
     v.addEventListener('pause', etiqueta);
-    // Si el vídeo falla, se queda el póster y el botón sobra.
+    // Si el video falla, se queda el póster y el botón sobra.
     v.addEventListener('error', () => { btn.hidden = true; });
     btn.hidden = false;
     const control = correrMientrasSeVe(v, { alFallar: etiqueta });
@@ -120,12 +124,15 @@
     return control;
   }
 
-  /* Vista previa muda en la tarjeta: con el ratón encima o con el foco del teclado.
-     El vídeo se pide solo entonces, hay uno a la vez y al salir se suelta la descarga. */
+  /* Vista previa muda en la tarjeta: con el ratón encima, con el foco del teclado o en cadena.
+     El video se pide solo entonces, hay uno a la vez y al salir se suelta la descarga. */
   function iniciarPrevia() {
-    let actual = null, video = null, espera = 0, vigia = null;
+    let actual = null, video = null, barra = null, espera = 0, vigia = null, cuadro = 0, alTerminar = null;
+    const oyentes = [];
+    const avisar = (quien) => oyentes.forEach((f) => f(quien));
     const parar = () => {
       clearTimeout(espera);
+      cancelAnimationFrame(cuadro);
       if (vigia) vigia.disconnect();
       if (video) {
         video.pause();
@@ -134,46 +141,141 @@
         video.remove();
         video = null;
       }
+      if (barra) { barra.remove(); barra = null; }
       if (actual) actual.classList.remove('con-previa');
       actual = null;
+      alTerminar = null;
+    };
+    // Cabezal bajo la foto: cuánto va de la vista previa (solo transform).
+    const marcar = () => {
+      if (!video || !barra) return;
+      barra.style.transform = `scaleX(${video.currentTime / (video.duration || 1)})`;
+      if (!video.paused && !video.ended) cuadro = requestAnimationFrame(marcar);
     };
     const poner = () => {
       const foto = actual && actual.querySelector('.tarjeta__foto'), b = actual && actual.querySelector('[data-abrir]');
-      const ruta = b && b.getAttribute('data-video');
+      // Si hay una copia liviana para la vista previa se usa esa; el visor abre siempre la completa.
+      const ruta = b && (dato(b, 'previa') || dato(b, 'video'));
       if (!foto || !esRutaDeMedio(ruta, 'mp4') || document.hidden) return;
       const v = document.createElement('video');
       v.className = 'tarjeta__previa';
       v.muted = true;
-      v.loop = true;
+      v.loop = !alTerminar;
       v.playsInline = true;
       v.tabIndex = -1;
       v.setAttribute('aria-hidden', 'true');
-      v.addEventListener('playing', () => { if (v === video) actual.classList.add('con-previa'); });
+      v.addEventListener('playing', () => {
+        if (v !== video) return;
+        actual.classList.add('con-previa');
+        cancelAnimationFrame(cuadro);
+        marcar();
+      });
+      v.addEventListener('ended', () => { if (v === video && alTerminar) alTerminar(); });
+      v.addEventListener('error', () => { if (v === video && alTerminar) alTerminar(); });
       v.src = ruta;
       video = v;
-      foto.insertBefore(v, foto.querySelector('.tarjeta__play'));
-      reproducir(v);
+      barra = document.createElement('span');
+      barra.className = 'tarjeta__avance';
+      barra.setAttribute('aria-hidden', 'true');
+      const antes = foto.querySelector('.tarjeta__play');
+      foto.insertBefore(v, antes);
+      foto.appendChild(barra);
+      reproducir(v, () => { if (alTerminar) parar(); });
+    };
+    const vigilar = (t) => {
+      if (!hayObservador()) return;
+      vigia = new IntersectionObserver((e) => { if (!e[e.length - 1].isIntersecting) parar(); });
+      vigia.observe(t);
     };
     const pedir = (t) => {
-      if (t === actual || pocosDatos() || cumple('(prefers-reduced-motion: reduce)')) return;
+      if (t === actual && !alTerminar) return;
+      if (pocosDatos() || cumple('(prefers-reduced-motion: reduce)')) return;
       parar();
       actual = t;
-      if (hayObservador()) {
-        vigia = new IntersectionObserver((e) => { if (!e[e.length - 1].isIntersecting) parar(); });
-        vigia.observe(t);
-      }
+      avisar(t);
+      vigilar(t);
       // Una pausa corta: pasar de largo con el ratón no descarga nada.
       espera = setTimeout(poner, 220);
     };
+    // En cadena la pide la propia página (o la persona, con su botón): se ve una vez y avisa al terminar.
+    const enCadena = (t, fin) => {
+      parar();
+      actual = t;
+      alTerminar = fin;
+      poner();
+    };
     document.querySelectorAll('[data-carrusel] .tarjeta').forEach((t) => {
       t.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') pedir(t); });
-      t.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && actual === t) parar(); });
+      t.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && actual === t) { parar(); avisar(null); } });
       t.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) pedir(t); });
-      t.addEventListener('focusout', () => { if (actual === t) parar(); });
+      t.addEventListener('focusout', () => { if (actual === t && !alTerminar) { parar(); avisar(null); } });
     });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') parar(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && actual && !alTerminar) { parar(); avisar(null); } });
     document.addEventListener('visibilitychange', () => { if (document.hidden) parar(); });
-    return { parar };
+    return { parar, enCadena, actual: () => actual, alPedir: (f) => oyentes.push(f) };
+  }
+
+  /* Vistas previas en cadena: las piezas visibles de un carrusel se ven una tras otra.
+     Se detiene fuera de pantalla, con la pestaña oculta, con el visor abierto, al mirar otra tarjeta
+     y con su botón. Con movimiento reducido o ahorro de datos solo arranca si la persona lo pide. */
+  function iniciarCadena(previa) {
+    const c = document.querySelector('[data-cadena]');
+    if (!c || !previa) return null;
+    const vp = c.querySelector('[data-vp]'), btn = document.querySelector('[data-cadena-btn]');
+    const tarjetas = Array.from(c.querySelectorAll('.tarjeta'));
+    if (!vp || !btn || !tarjetas.length) return null;
+    let activa = !(cumple('(prefers-reduced-motion: reduce)') || pocosDatos());
+    let visible = !hayObservador(), mirando = false, tapada = false, sigue = 0, espera = 0;
+    const puede = () => activa && visible && !mirando && !tapada && !document.hidden;
+    const seVe = (t) => {
+      const m = vp.getBoundingClientRect(), b = t.getBoundingClientRect();
+      return Math.min(b.right, m.right) - Math.max(b.left, m.left) >= b.width * 0.7;
+    };
+    const mia = () => tarjetas.indexOf(previa.actual());
+    const callar = () => { clearTimeout(espera); if (!mirando && mia() >= 0) previa.parar(); };
+    const poner = () => {
+      if (!puede()) return;
+      for (let k = 0; k < tarjetas.length; k++) {
+        const i = (sigue + k) % tarjetas.length;
+        if (!seVe(tarjetas[i])) continue;
+        previa.enCadena(tarjetas[i], () => { sigue = (i + 1) % tarjetas.length; previa.parar(); poner(); });
+        return;
+      }
+    };
+    const decidir = (demora = 250) => {
+      clearTimeout(espera);
+      if (!puede()) { callar(); return; }
+      espera = setTimeout(() => { const i = mia(); if (i < 0 || !seVe(tarjetas[i])) poner(); }, demora);
+    };
+    // El botón es de icono: la etiqueta cambia y la hoja de estilos cambia el dibujo con ella.
+    const etiqueta = () => { btn.setAttribute('aria-label', activa ? 'Pausar vistas previas' : 'Reproducir vistas previas'); };
+    btn.addEventListener('click', () => {
+      activa = !activa;
+      mirando = false;
+      etiqueta();
+      if (activa) decidir(0); else { clearTimeout(espera); previa.parar(); }
+    });
+    // La persona manda: mientras mira una tarjeta, la cadena espera.
+    previa.alPedir((t) => {
+      mirando = !!t && tarjetas.includes(t);
+      clearTimeout(espera);
+      if (t) return;
+      decidir(1200);
+    });
+    let quieto = 0;
+    vp.addEventListener('scroll', () => { clearTimeout(quieto); quieto = setTimeout(() => decidir(0), 220); }, { passive: true });
+    document.addEventListener('visibilitychange', () => decidir(300));
+    if (hayObservador()) {
+      // Basta con que asome una parte: el botón queda encima del carril y debe notarse al pulsarlo.
+      new IntersectionObserver((e) => { visible = e[e.length - 1].intersectionRatio >= 0.12; decidir(); }, { threshold: [0, 0.12] }).observe(vp);
+    }
+    btn.hidden = false;
+    etiqueta();
+    decidir();
+    return {
+      pausar() { tapada = true; clearTimeout(espera); previa.parar(); },
+      reanudar() { tapada = false; mirando = false; decidir(400); },
+    };
   }
 
   /* Carruseles: scroll-snap nativo, más botones, teclado, arrastre con ratón y posición visible */
@@ -188,7 +290,7 @@
       const tarjetas = Array.from(lista.querySelectorAll('.tarjeta'));
       if (!tarjetas.length) return;
 
-      // Posición: una mini línea de tiempo con un tramo por vídeo y el contador.
+      // Posición: una mini línea de tiempo con un tramo por video y el contador.
       let num = null, tramos = [];
       if (tarjetas.length > 1) {
         const prog = document.createElement('div');
@@ -200,13 +302,32 @@
         ctl.prepend(prog, num);
       }
 
-      const paso = () => tarjetas[0].offsetWidth + (parseFloat(getComputedStyle(lista).columnGap) || 0);
       const ir = (x) => vp.scrollTo({ left: x, behavior: reducir ? 'auto' : 'smooth' });
       const sobra = () => vp.scrollWidth - vp.clientWidth;
+      // Posición de desplazamiento en la que encaja cada tarjeta.
+      const destinos = () => {
+        const marco = vp.getBoundingClientRect();
+        const margen = parseFloat(getComputedStyle(vp).scrollPaddingLeft) || 0;
+        const max = sobra();
+        return tarjetas.map((t) => {
+          const b = t.getBoundingClientRect();
+          const medio = b.left + b.width / 2 - marco.left + vp.scrollLeft;
+          const x = estrecho && estrecho.matches ? medio - vp.clientWidth / 2 : medio - t.offsetWidth / 2 - margen;
+          return Math.min(max, Math.max(0, x));
+        });
+      };
+      const avanzar = (d) => {
+        const x = destinos(), aqui = vp.scrollLeft;
+        const meta = d > 0 ? x.find((v) => v > aqui + 8) : x.filter((v) => v < aqui - 8).pop();
+        ir(meta === undefined ? (d > 0 ? sobra() : 0) : meta);
+      };
 
+      // Con botón de pausa la barra se queda aunque todo quepa: lo que se mueve solo debe poder pararse.
+      const conPausa = !!ctl.querySelector('[data-cadena-btn]');
       const act = () => {
         const max = sobra();
-        ctl.hidden = max <= 1;
+        ctl.hidden = max <= 1 && !conPausa;
+        ctl.querySelectorAll('[data-prev], [data-next], .pista__prog, .pista__num').forEach((el) => { el.hidden = max <= 1; });
         vp.tabIndex = max <= 1 ? -1 : 0;
         vp.classList.toggle('es-arrastrable', max > 1);
         prev.setAttribute('aria-disabled', String(vp.scrollLeft <= 1));
@@ -230,15 +351,15 @@
         if (!cuadro) cuadro = requestAnimationFrame(() => { cuadro = 0; act(); });
       };
 
-      prev.addEventListener('click', () => ir(vp.scrollLeft - paso()));
-      next.addEventListener('click', () => ir(vp.scrollLeft + paso()));
+      prev.addEventListener('click', () => avanzar(-1));
+      next.addEventListener('click', () => avanzar(1));
       vp.addEventListener('scroll', pedirAct, { passive: true });
       addEventListener('resize', pedirAct);
 
       vp.addEventListener('keydown', (e) => {
         if (e.target === vp) {
-          if (e.key === 'ArrowRight') ir(vp.scrollLeft + paso());
-          else if (e.key === 'ArrowLeft') ir(vp.scrollLeft - paso());
+          if (e.key === 'ArrowRight') avanzar(1);
+          else if (e.key === 'ArrowLeft') avanzar(-1);
           else if (e.key === 'Home') ir(0);
           else if (e.key === 'End') ir(vp.scrollWidth);
           else return;
@@ -261,16 +382,8 @@
         if (!a || !a.mueve) return;
         tragarClic = true;
         setTimeout(() => { tragarClic = false; }, 0);
-        const marco = vp.getBoundingClientRect();
-        const margen = parseFloat(getComputedStyle(vp).scrollPaddingLeft) || 0;
-        const max = sobra();
-        const destinos = tarjetas.map((t) => {
-          const b = t.getBoundingClientRect();
-          const medio = b.left + b.width / 2 - marco.left + vp.scrollLeft;
-          const x = estrecho && estrecho.matches ? medio - vp.clientWidth / 2 : medio - t.offsetWidth / 2 - margen;
-          return Math.min(max, Math.max(0, x));
-        });
-        ir(destinos[indiceMasCercano(destinos, vp.scrollLeft - a.impulso * 160)]);
+        const x = destinos();
+        ir(x[indiceMasCercano(x, vp.scrollLeft - a.impulso * 160)]);
         fin = setTimeout(() => vp.classList.remove('arrastrando'), reducir ? 0 : 500);
       };
       vp.addEventListener('pointerdown', (e) => {
@@ -392,7 +505,7 @@
     };
     document.addEventListener('visibilitychange', decidir);
 
-    // Estados: cargando hasta tener los datos de los dos vídeos; error si falla alguno.
+    // Estados: cargando hasta tener los datos de los dos videos; error si falla alguno.
     let listos = 0;
     const listo = () => { if (++listos === 2 && !msg.classList.contains('ab__estado--error')) msg.hidden = true; };
     [vAntes, vDesp].forEach((v) => {
@@ -405,7 +518,7 @@
       });
     });
 
-    // Los dos vídeos se piden cuando la comparación está cerca (al entrar no se descargan);
+    // Los dos videos se piden cuando la comparación está cerca (al entrar no se descargan);
     // con ahorro de datos, solo al pulsar «Reproducir».
     let pedidos = false;
     const cargar = () => {
@@ -435,8 +548,8 @@
     return { pausar() { porFuera = false; vDesp.pause(); } };
   }
 
-  /* Visor único, con anterior y siguiente por todos los vídeos de la página */
-  function iniciarVisor(avance, ab, bucle, previa) {
+  /* Visor único, con anterior y siguiente por todos los videos de la página */
+  function iniciarVisor(avance, ab, bucle, previa, cadena) {
     const dlg = document.getElementById('visor');
     if (!dlg) return;
     const vv = dlg.querySelector('video'), titulo = dlg.querySelector('#visor-titulo');
@@ -451,9 +564,10 @@
     const todos = () => Array.from(document.querySelectorAll('[data-abrir]'));
 
     const cargar = (b) => {
-      const ruta = b.getAttribute('data-video'), poster = b.getAttribute('data-poster');
+      const ruta = dato(b, 'video'), poster = dato(b, 'poster');
       actual = b;
-      dlg.setAttribute('data-formato', b.getAttribute('data-formato') === 'horizontal' ? 'horizontal' : 'vertical');
+      const vertical = b.getAttribute('data-formato') !== 'horizontal' || (angosta() && b.hasAttribute('data-video-estrecho'));
+      dlg.setAttribute('data-formato', vertical ? 'vertical' : 'horizontal');
       titulo.textContent = b.getAttribute('data-titulo') || '';
       if (esRutaDeMedio(poster, 'webp')) vv.setAttribute('poster', poster); else vv.removeAttribute('poster');
       vv.setAttribute('src', ruta);
@@ -474,10 +588,11 @@
       if (!b) return;
       const ruta = b.getAttribute('data-video');
       if (!esRutaDeMedio(ruta, 'mp4')) return;
-      // «Ver vídeo» es un enlace al mp4. Sin <dialog>, o con Ctrl, Mayús o Cmd, manda el navegador.
+      // «Ver video» es un enlace al mp4. Sin <dialog>, o con Ctrl, Mayús o Cmd, manda el navegador.
       if (typeof dlg.showModal !== 'function' || e.button > 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
       origen = b;
+      if (cadena) cadena.pausar();
       if (previa) previa.parar();
       cargar(b);
       if (avance) avance.pausar();
@@ -494,7 +609,7 @@
     bCerrar.addEventListener('click', () => dlg.close());
     if (bAnt) bAnt.addEventListener('click', () => saltar(-1));
     if (bSig) bSig.addEventListener('click', () => saltar(1));
-    // Flechas: cambian de vídeo salvo con el foco en el reproductor (ahí adelantan). Re Pág y Av Pág, siempre.
+    // Flechas: cambian de video salvo con el foco en el reproductor (ahí adelantan). Re Pág y Av Pág, siempre.
     dlg.addEventListener('keydown', (e) => {
       if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
       let d = 0;
@@ -511,7 +626,7 @@
       vv.removeAttribute('src');
       vv.load();
       estado('listo');
-      // Si se pasó a otro vídeo del mismo carrusel, el carrusel queda en ese; si no, vuelve a donde se abrió.
+      // Si se pasó a otro video del mismo carrusel, el carrusel queda en ese; si no, vuelve a donde se abrió.
       const mismo = actual && origen && actual !== origen
         && actual.closest('[data-carrusel]') === origen.closest('[data-carrusel]');
       if (mismo) {
@@ -524,6 +639,7 @@
       actual = null;
       if (avance) avance.reanudar();
       if (bucle) bucle.reanudar();
+      if (cadena) cadena.reanudar();
     });
   }
 
@@ -551,7 +667,7 @@
         el.addEventListener('transitionend', limpiar);
       });
     }, { rootMargin: '0px 0px -4% 0px' });
-    document.querySelectorAll('.seccion__cab h2, .lista tbody tr, .pasos li, .ab__lado li, .linea li').forEach((el) => {
+    document.querySelectorAll('.rotulo-fila, .seccion__cab h2, .lista tbody tr, .pasos li, .ab__lado li, .linea li').forEach((el) => {
       if (el.getBoundingClientRect().top < innerHeight * 0.96) return;
       // Un título recortado del todo no «cruza» la pantalla: se vigila su contenedor.
       const testigo = el.tagName === 'H2' ? el.parentElement : el;
@@ -584,8 +700,9 @@
     const bucle = iniciarBucle3d(quieto);
     const previa = iniciarPrevia();
     iniciarCarruseles(reducir, previa);
+    const cadena = iniciarCadena(previa);
     const ab = iniciarAntesDespues();
-    iniciarVisor(avance, ab, bucle, previa);
+    iniciarVisor(avance, ab, bucle, previa, cadena);
     iniciarCortes(reducir);
     iniciarCinta(reducir);
   }
