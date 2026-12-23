@@ -22,8 +22,8 @@
 <!-- Las fuentes no bloquean el primer pintado: la hoja se pide como «print» y pasa a «all» al cargar -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Semi+Condensed:wght@400;600&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="tokens.css?v=5b283b51">
-<link rel="stylesheet" href="estilos.css?v=bb3da3a4">
-<script src="app.js?v=916b2ee2" defer></script>
+<link rel="stylesheet" href="estilos.css?v=4fc0cfbf">
+<script src="app.js?v=703d361e" defer></script>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -50,7 +50,7 @@
       <div class="hero__texto">
         <p class="rotulo" data-pgstyl3-recurso="rotulo-sobre-titulo">
           <svg class="marca-corte" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 9h12l-2 6H1z"/><path d="M15 9h8v6H13z"/></svg>
-          Edición de vídeo · Reels · TikTok · YouTube
+          Edición de vídeo&nbsp;· Reels&nbsp;· TikTok&nbsp;· YouTube
         </p>
         <h1 id="t-hero">Tú grabas con el celular. Yo lo convierto en el <span class="resalta" data-pgstyl3-recurso="cursiva-en-titular">vídeo</span> que querías subir.</h1>
         <p class="lead lead--hero">Mándame por WhatsApp lo que grabaste y te lo devuelvo con cortes, subtítulos y el formato de cada red.</p>
@@ -63,8 +63,8 @@
 
       <div class="escena-hero">
         <video id="bucle3d" class="bucle3d" src="media/3d/hero-anillo.mp4" poster="media/3d/hero-anillo-quieto.webp" width="720" height="720"
-               muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
-        <button type="button" id="bucle3d-btn" class="btn-icono bucle3d__ctl" aria-label="Pausar animación decorativa">
+               muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        <button type="button" id="bucle3d-btn" class="btn-icono bucle3d__ctl" aria-label="Pausar animación decorativa" hidden>
           <svg class="ico-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>
           <svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>
         </button>
@@ -75,11 +75,11 @@
           </div>
           <div class="avance__marco">
             <video id="avance" src="media/avance.mp4" poster="media/avance.webp" width="540" height="960"
-                   autoplay muted loop playsinline preload="metadata"
+                   muted loop playsinline preload="none"
                    aria-label="Fragmentos de los vídeos de esta página, sin sonido"></video>
           </div>
           <div class="avance__pista" aria-hidden="true"><span class="avance__cabezal" id="avance-cab"></span></div>
-          <button type="button" class="btn-texto avance__pausa" id="avance-btn">Pausar avance</button>
+          <button type="button" class="btn-texto avance__pausa" id="avance-btn" hidden>Pausar avance</button>
         </figure>
       </div>
     </div>
@@ -98,11 +98,11 @@
       </div>
 
       <div class="carrusel" data-carrusel role="group" aria-roledescription="carrusel" aria-label="Vídeos verticales para Reels y TikTok">
-        <div class="pista__ctl">
+        <div class="pista__ctl" hidden>
           <button type="button" class="btn-icono" data-prev aria-label="Vídeos anteriores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
           <button type="button" class="btn-icono" data-next aria-label="Vídeos siguientes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         </div>
-        <div class="carrusel__vp" tabindex="0" data-vp aria-label="Lista de vídeos verticales: usa las flechas del teclado para recorrerla">
+        <div class="carrusel__vp" tabindex="0" data-vp role="group" aria-label="Lista de vídeos verticales: usa las flechas del teclado para recorrerla">
           <ul class="carrusel__lista">
 
             <li class="tarjeta">
@@ -113,7 +113,7 @@
               </div>
               <h3>¿Por qué tembló Colombia?</h3>
               <p class="meta">199.600 vistas en TikTok · al <time datetime="2026-12-02">2 de diciembre de 2026</time></p>
-              <button type="button" class="boton boton--linea" data-abrir data-video="media/sismo.mp4" data-poster="media/sismo.webp" data-titulo="¿Por qué tembló Colombia?" data-formato="vertical">Ver vídeo<span class="sr-only">: ¿Por qué tembló Colombia?</span></button>
+              <a class="boton boton--linea" href="media/sismo.mp4" data-abrir data-video="media/sismo.mp4" data-poster="media/sismo.webp" data-titulo="¿Por qué tembló Colombia?" data-formato="vertical">Ver vídeo<span class="sr-only">: ¿Por qué tembló Colombia?</span></a>
             </li>
 
             <li class="tarjeta">
@@ -124,7 +124,7 @@
               </div>
               <h3>¿Dónde está el centro de Colombia?</h3>
               <p class="meta">37.700 vistas en TikTok · al <time datetime="2026-12-02">2 de diciembre de 2026</time></p>
-              <button type="button" class="boton boton--linea" data-abrir data-video="media/centro.mp4" data-poster="media/centro.webp" data-titulo="¿Dónde está el centro de Colombia?" data-formato="vertical">Ver vídeo<span class="sr-only">: ¿Dónde está el centro de Colombia?</span></button>
+              <a class="boton boton--linea" href="media/centro.mp4" data-abrir data-video="media/centro.mp4" data-poster="media/centro.webp" data-titulo="¿Dónde está el centro de Colombia?" data-formato="vertical">Ver vídeo<span class="sr-only">: ¿Dónde está el centro de Colombia?</span></a>
             </li>
 
             <li class="tarjeta">
@@ -135,7 +135,7 @@
               </div>
               <h3>El mar se está comiendo a Colombia</h3>
               <p class="meta">23.300 vistas en TikTok · al <time datetime="2026-12-02">2 de diciembre de 2026</time></p>
-              <button type="button" class="boton boton--linea" data-abrir data-video="media/costa.mp4" data-poster="media/costa.webp" data-titulo="El mar se está comiendo a Colombia" data-formato="vertical">Ver vídeo<span class="sr-only">: El mar se está comiendo a Colombia</span></button>
+              <a class="boton boton--linea" href="media/costa.mp4" data-abrir data-video="media/costa.mp4" data-poster="media/costa.webp" data-titulo="El mar se está comiendo a Colombia" data-formato="vertical">Ver vídeo<span class="sr-only">: El mar se está comiendo a Colombia</span></a>
             </li>
 
             <li class="tarjeta">
@@ -146,7 +146,7 @@
               </div>
               <h3>Subtítulos animados</h3>
               <p class="meta meta--demo"><strong>Demo</strong> · hecha con clips libres de derechos para este portafolio.</p>
-              <button type="button" class="boton boton--linea" data-abrir data-video="media/demo-subtitulos.mp4" data-poster="media/demo-subtitulos.webp" data-titulo="Demo · Subtítulos animados" data-formato="vertical">Ver vídeo<span class="sr-only">: Subtítulos animados (demo)</span></button>
+              <a class="boton boton--linea" href="media/demo-subtitulos.mp4" data-abrir data-video="media/demo-subtitulos.mp4" data-poster="media/demo-subtitulos.webp" data-titulo="Demo · Subtítulos animados" data-formato="vertical">Ver vídeo<span class="sr-only">: Subtítulos animados (demo)</span></a>
             </li>
 
             <li class="tarjeta">
@@ -157,7 +157,7 @@
               </div>
               <h3>¿Por qué tiembla en Chaparral?</h3>
               <p class="meta">10.400 vistas en TikTok · al <time datetime="2026-12-02">2 de diciembre de 2026</time></p>
-              <button type="button" class="boton boton--linea" data-abrir data-video="media/chaparral.mp4" data-poster="media/chaparral.webp" data-titulo="¿Por qué tiembla en Chaparral?" data-formato="vertical">Ver vídeo<span class="sr-only">: ¿Por qué tiembla en Chaparral?</span></button>
+              <a class="boton boton--linea" href="media/chaparral.mp4" data-abrir data-video="media/chaparral.mp4" data-poster="media/chaparral.webp" data-titulo="¿Por qué tiembla en Chaparral?" data-formato="vertical">Ver vídeo<span class="sr-only">: ¿Por qué tiembla en Chaparral?</span></a>
             </li>
 
             <li class="tarjeta">
@@ -168,7 +168,7 @@
               </div>
               <h3>Simulacro Nacional: el recordatorio</h3>
               <p class="meta">3.568 vistas en TikTok · al <time datetime="2026-12-02">2 de diciembre de 2026</time></p>
-              <button type="button" class="boton boton--linea" data-abrir data-video="media/simulacro.mp4" data-poster="media/simulacro.webp" data-titulo="Simulacro Nacional: el recordatorio" data-formato="vertical">Ver vídeo<span class="sr-only">: Simulacro Nacional: el recordatorio</span></button>
+              <a class="boton boton--linea" href="media/simulacro.mp4" data-abrir data-video="media/simulacro.mp4" data-poster="media/simulacro.webp" data-titulo="Simulacro Nacional: el recordatorio" data-formato="vertical">Ver vídeo<span class="sr-only">: Simulacro Nacional: el recordatorio</span></a>
             </li>
 
             <li class="tarjeta">
@@ -179,7 +179,7 @@
               </div>
               <h3>El oro que se ve desde el espacio</h3>
               <p class="meta">2.435 vistas en TikTok · al <time datetime="2026-12-02">2 de diciembre de 2026</time></p>
-              <button type="button" class="boton boton--linea" data-abrir data-video="media/oro.mp4" data-poster="media/oro.webp" data-titulo="El oro que se ve desde el espacio" data-formato="vertical">Ver vídeo<span class="sr-only">: El oro que se ve desde el espacio</span></button>
+              <a class="boton boton--linea" href="media/oro.mp4" data-abrir data-video="media/oro.mp4" data-poster="media/oro.webp" data-titulo="El oro que se ve desde el espacio" data-formato="vertical">Ver vídeo<span class="sr-only">: El oro que se ve desde el espacio</span></a>
             </li>
 
             <li class="tarjeta">
@@ -190,7 +190,7 @@
               </div>
               <h3>¿Por qué Colombia perdió su único satélite activo?</h3>
               <p class="meta">1.543 vistas en YouTube · al <time datetime="2026-12-02">2 de diciembre de 2026</time></p>
-              <button type="button" class="boton boton--linea" data-abrir data-video="media/facsat.mp4" data-poster="media/facsat.webp" data-titulo="¿Por qué Colombia perdió su único satélite activo?" data-formato="vertical">Ver vídeo<span class="sr-only">: ¿Por qué Colombia perdió su único satélite activo?</span></button>
+              <a class="boton boton--linea" href="media/facsat.mp4" data-abrir data-video="media/facsat.mp4" data-poster="media/facsat.webp" data-titulo="¿Por qué Colombia perdió su único satélite activo?" data-formato="vertical">Ver vídeo<span class="sr-only">: ¿Por qué Colombia perdió su único satélite activo?</span></a>
             </li>
 
             <li class="tarjeta">
@@ -201,7 +201,7 @@
               </div>
               <h3>¿Cabe Chile entre Bogotá y Nueva York?</h3>
               <p class="meta">Nuevo · diciembre de 2026</p>
-              <button type="button" class="boton boton--linea" data-abrir data-video="media/chile.mp4" data-poster="media/chile.webp" data-titulo="¿Cabe Chile entre Bogotá y Nueva York?" data-formato="vertical">Ver vídeo<span class="sr-only">: ¿Cabe Chile entre Bogotá y Nueva York?</span></button>
+              <a class="boton boton--linea" href="media/chile.mp4" data-abrir data-video="media/chile.mp4" data-poster="media/chile.webp" data-titulo="¿Cabe Chile entre Bogotá y Nueva York?" data-formato="vertical">Ver vídeo<span class="sr-only">: ¿Cabe Chile entre Bogotá y Nueva York?</span></a>
             </li>
 
           </ul>
@@ -218,26 +218,25 @@
       </div>
       <div class="seccion__cab">
         <h2 id="t-ab">Los mismos clips, <span class="resalta" data-pgstyl3-recurso="cursiva-en-titular">editados</span></h2>
-        <p class="lead">Arrastra el cabezal. A la izquierda, lo que se grabó. A la derecha, lo que se sube.</p>
+        <p class="lead"><span data-con-js hidden>Arrastra el cabezal. </span>A la izquierda, lo que se grabó. A la derecha, lo que se sube.</p>
       </div>
 
       <div class="ab__layout" data-ab>
-        <img class="ab__3d" src="media/3d/cabezal.webp" alt="" width="480" height="1000" loading="lazy" decoding="async">
         <div class="ab__col">
           <div class="ab__escena" data-escena>
-            <video class="ab__antes" data-antes src="media/demo-subtitulos-antes.mp4" poster="media/demo-subtitulos-antes.webp" muted loop playsinline preload="metadata" aria-label="Antes: los clips tal como se grabaron"></video>
-            <video class="ab__despues" data-despues src="media/demo-subtitulos.mp4" poster="media/demo-subtitulos.webp" muted loop playsinline preload="metadata" aria-label="Después: el vídeo editado, con subtítulos"></video>
+            <video class="ab__antes" data-antes src="media/demo-subtitulos-antes.mp4" poster="media/demo-subtitulos-antes.webp" muted loop playsinline preload="none" aria-label="Antes: los clips tal como se grabaron"></video>
+            <video class="ab__despues" data-despues src="media/demo-subtitulos.mp4" poster="media/demo-subtitulos.webp" muted loop playsinline preload="none" aria-label="Después: el vídeo editado, con subtítulos"></video>
             <span class="ab__chip ab__chip--a" aria-hidden="true">Antes</span>
             <span class="ab__chip ab__chip--d" aria-hidden="true">Después</span>
             <div class="ab__linea" aria-hidden="true"></div>
-            <div class="ab__asa" data-asa tabindex="0" role="slider" aria-label="Cabezal del antes y después"
+            <div class="ab__asa" data-asa hidden tabindex="0" role="slider" aria-label="Cabezal del antes y después"
                  aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="18"
                  aria-valuetext="Se ve 18 % del antes y 82 % del después">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg>
             </div>
-            <p class="ab__estado" data-msg role="status">Cargando los vídeos…</p>
+            <p class="ab__estado" data-msg role="status" hidden>Cargando los vídeos…</p>
           </div>
-          <div class="ab__controles">
+          <div class="ab__controles" hidden>
             <button type="button" class="btn-texto" data-ver-antes aria-pressed="false">Ver antes</button>
             <button type="button" class="btn-texto" data-ver-despues aria-pressed="false">Ver después</button>
             <button type="button" class="btn-texto" data-play>Reproducir</button>
@@ -271,11 +270,11 @@
       </div>
 
       <div class="carrusel" data-carrusel role="group" aria-roledescription="carrusel" aria-label="Vídeos horizontales para YouTube">
-        <div class="pista__ctl">
+        <div class="pista__ctl" hidden>
           <button type="button" class="btn-icono" data-prev aria-label="Vídeos anteriores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
           <button type="button" class="btn-icono" data-next aria-label="Vídeos siguientes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         </div>
-        <div class="carrusel__vp" tabindex="0" data-vp aria-label="Lista de vídeos horizontales: usa las flechas del teclado para recorrerla">
+        <div class="carrusel__vp" tabindex="0" data-vp role="group" aria-label="Lista de vídeos horizontales: usa las flechas del teclado para recorrerla">
           <ul class="carrusel__lista">
 
             <li class="tarjeta tarjeta--h">
@@ -286,7 +285,7 @@
               </div>
               <h3>¿Dónde está el centro de Colombia? (versión larga)</h3>
               <p class="meta">Versión horizontal para YouTube</p>
-              <button type="button" class="boton boton--linea" data-abrir data-video="media/centro-youtube.mp4" data-poster="media/centro-youtube.webp" data-titulo="¿Dónde está el centro de Colombia? (versión larga)" data-formato="horizontal">Ver vídeo<span class="sr-only">: ¿Dónde está el centro de Colombia? (versión larga)</span></button>
+              <a class="boton boton--linea" href="media/centro-youtube.mp4" data-abrir data-video="media/centro-youtube.mp4" data-poster="media/centro-youtube.webp" data-titulo="¿Dónde está el centro de Colombia? (versión larga)" data-formato="horizontal">Ver vídeo<span class="sr-only">: ¿Dónde está el centro de Colombia? (versión larga)</span></a>
             </li>
 
           </ul>
@@ -375,11 +374,20 @@
       <div class="seccion__cab">
         <h2 id="t-quien">Quién edita</h2>
       </div>
-      <div class="texto-largo">
-        <p>Soy Jhon Quevedo. Entre 2020 y 2022 fui editor y productor audiovisual en la Alcaldía de Corinto (Cauca): edité en Premiere vídeos institucionales y documentales sobre cultura, festivales y víctimas del conflicto armado.</p>
-        <p>Hoy tengo GeomatiX, un canal donde explico Colombia con mapas y datos. En el primer vídeo, 3 de cada 10 segundos eran pausas. Lo aceleré antes de publicarlo y hoy tiene 199.600 vistas en TikTok.</p>
-        <p>Parte del trabajo lo automatizo con código, como los subtítulos y las versiones para cada red, y dedico el tiempo a lo que no se automatiza: el ritmo y la historia.</p>
-      </div>
+      <ol class="linea">
+        <li>
+          <p class="linea__tiempo">2020 a 2022</p>
+          <p>Soy Jhon Quevedo. Entre 2020 y 2022 fui editor y productor audiovisual en la Alcaldía de Corinto (Cauca): edité en Premiere vídeos institucionales y documentales sobre cultura, festivales y víctimas del conflicto armado.</p>
+        </li>
+        <li>
+          <p class="linea__tiempo">Ahora</p>
+          <p>Hoy tengo GeomatiX, un canal donde explico Colombia con mapas y datos. En el primer vídeo, 3 de cada 10 segundos eran pausas. Lo aceleré antes de publicarlo y hoy tiene 199.600 vistas en TikTok.</p>
+        </li>
+        <li>
+          <p class="linea__tiempo">Con código</p>
+          <p>Parte del trabajo lo automatizo con código, como los subtítulos y las versiones para cada red, y dedico el tiempo a lo que no se automatiza: el ritmo y la historia.</p>
+        </li>
+      </ol>
     </div>
   </section>
 
@@ -405,7 +413,10 @@
 
 <footer class="pie">
   <div class="cont">
-    <p>Jhon Quevedo · GeomatiX · 2026</p>
+    <div class="pie__firma">
+      <p class="pie__nombre">Jhon Quevedo · Geomati<span class="pie__x">X</span> · 2026</p>
+      <p><a class="pie__sitio" href="https://geomatix7.github.io/">Más de mi trabajo en geomatix7.github.io</a></p>
+    </div>
     <p>Créditos de los vídeos de GeomatiX: mapas y datos de Natural Earth, DANE, IGAC, OpenStreetMap, SRTM, USGS (Landsat), NASA, NOAA y Copernicus Sentinel (contiene datos modificados de Copernicus Sentinel, 2026). Foto del obelisco: Javadumper, CC BY-SA 3.0, vía Wikimedia Commons. Fotos del vídeo del sismo: N+, El Espectador y Noticias ONU.</p>
     <!-- Créditos de la demo: los autores y enlaces salen de «creditos» en datos/videos.json (entrada demo-subtitulos) -->
     <p>Clips de la demo, en Pexels:
@@ -421,7 +432,7 @@
 <!-- Visor único -->
 <dialog id="visor" class="visor" aria-labelledby="visor-titulo" data-formato="vertical">
   <div class="visor__barra">
-    <p class="visor__titulo" id="visor-titulo"></p>
+    <p class="visor__titulo" id="visor-titulo" aria-live="polite"></p>
     <button type="button" class="btn-texto" data-cerrar>Cerrar</button>
   </div>
   <div class="visor__marco">
@@ -431,6 +442,11 @@
       <p>No se pudo cargar el vídeo. Revisa tu conexión e inténtalo de nuevo.</p>
       <button type="button" class="btn-texto" data-reintentar>Reintentar</button>
     </div>
+  </div>
+  <div class="visor__nav">
+    <button type="button" class="btn-texto visor__paso" data-anterior aria-keyshortcuts="ArrowLeft PageUp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Anterior</button>
+    <p class="visor__pos" data-pos></p>
+    <button type="button" class="btn-texto visor__paso" data-siguiente aria-keyshortcuts="ArrowRight PageDown">Siguiente<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
 </dialog>
 

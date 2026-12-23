@@ -12,6 +12,8 @@
   --texto-min: 1rem;
   --corte: clamp(20px, 3.2vw, 56px);
   --sombra-3d: drop-shadow(0 20px 28px rgb(0 0 0 / .45));
+  --sale: cubic-bezier(.23, 1, .32, 1);
+  --barre: cubic-bezier(.77, 0, .175, 1);
   --f-display: var(--font-display-family), Impact, "Arial Narrow", sans-serif;
   --f-body: var(--font-body-family), "Arial Narrow", Arial, sans-serif;
   color-scheme: dark;
@@ -111,7 +113,7 @@ h2 {
   border: 2px solid var(--pista-border-color); border-radius: var(--pista-rounded);
   font-family: var(--f-body); font-size: var(--pista-font-size); font-weight: var(--pista-font-weight);
   line-height: var(--pista-font-line-height); letter-spacing: var(--pista-font-letter-spacing);
-  text-transform: uppercase; rotate: -2deg;
+  text-transform: uppercase; rotate: -2deg; text-wrap: balance;
 }
 /* Marcador de corte: un clip partido en diagonal (no una X, que se lee como «cerrar») */
 .marca-corte { width: 22px; height: 22px; flex: none; fill: var(--color-coral); }
@@ -147,7 +149,10 @@ h2 {
 }
 .btn-icono:hover { border-color: var(--color-azul-claro); }
 .btn-icono svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.btn-icono, .btn-texto { transition: transform .16s var(--sale), border-color .16s ease; }
+.btn-icono:active, .btn-texto:active { transform: scale(.96); }
 [aria-disabled="true"] { opacity: .4; cursor: default; }
+[aria-disabled="true"]:active { transform: none; }
 [aria-disabled="true"]:hover { border-color: var(--color-tinta-suave); }
 .btn-texto {
   min-height: 44px; padding: 8px 18px; background: transparent; color: var(--color-tinta);
@@ -160,6 +165,10 @@ h2 {
 
 /* Cabecera */
 .cab { position: sticky; top: 0; z-index: 20; background: var(--color-fondo); }
+.cab::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 3px; pointer-events: none;
+  background: var(--cabezal-background-color); transform: scaleX(0); transform-origin: left;
+}
 .cab__in { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); min-height: 64px; padding-block: 8px; }
 .marca { position: relative; display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
 .marca::after {
@@ -237,29 +246,35 @@ h2 {
   width: 64%; height: auto; aspect-ratio: 1; object-fit: cover;
   mix-blend-mode: screen; pointer-events: none;
 }
-/* Los dos controles juntos, al pie del avance: «Pausar avance» a la izquierda y el del anillo a la derecha */
-.bucle3d__ctl { position: absolute; right: var(--gutter); bottom: 0; }
+/* Controles al pie: en celular el del anillo a la izquierda, bajo el anillo; desde 640, junto a «Pausar avance» */
+.bucle3d__ctl { position: absolute; left: var(--gutter); bottom: 0; }
 .bucle3d__ctl .ico-play { display: none; fill: currentColor; }
 .bucle3d__ctl[aria-label^="Reproducir"] .ico-play { display: block; }
 .bucle3d__ctl[aria-label^="Reproducir"] .ico-pausa { display: none; }
 
-.avance { position: relative; width: min(54%, 15rem); margin: 0 var(--gutter) 0 auto; }
+.avance { position: relative; container-type: inline-size; width: min(54%, 15rem); margin: 0 var(--gutter) 0 auto; }
 /* Solo el marco se inclina; la barra y los controles quedan rectos */
 .avance__barra {
-  position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px var(--space-sm);
-  margin-bottom: 12px; padding: 4px 4px 4px 12px;
+  position: relative; display: flex; flex-direction: column; align-items: flex-start;
+  margin-bottom: 12px; padding: 6px 12px;
   background: var(--color-fondo-hondo); border-radius: var(--radius-clip);
 }
 .avance__barra .label { color: var(--color-tinta-suave); text-transform: uppercase; }
+.avance__barra .tc { padding-inline: 0; }
+@container (min-width: 17rem) {
+  .avance__barra { flex-direction: row; align-items: center; justify-content: space-between; gap: var(--space-sm); padding: 4px 4px 4px 12px; }
+  .avance__barra .tc { padding: var(--codigo-de-tiempo-padding); }
+}
 .avance__marco {
   position: relative; background: var(--color-fondo-hondo);
   border: 8px solid var(--color-fondo-hondo); border-radius: var(--radius-clip); overflow: hidden;
   box-shadow: 0 0 0 1px var(--color-tinta-suave); rotate: 3deg;
 }
 .avance__marco video { width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: var(--radius-control); }
-.avance__pista { position: relative; height: 6px; margin-top: 12px; background: var(--color-superficie-alta); border-radius: var(--radius-punto); }
-.avance__cabezal {
-  position: absolute; top: -4px; left: 0; width: 4px; height: 14px;
+.avance__pista { position: relative; height: 6px; margin-top: 12px; background: var(--color-superficie-alta); border-radius: var(--radius-punto); overflow-x: clip; }
+.avance__cabezal { position: absolute; top: -4px; left: 0; width: 100%; height: 14px; }
+.avance__cabezal::before {
+  content: ""; position: absolute; top: 0; left: -1px; width: 4px; height: 14px;
   background: var(--cabezal-background-color); border-radius: var(--cabezal-rounded);
 }
 .avance__pausa { margin-top: var(--space-md); }
@@ -270,8 +285,8 @@ h2 {
   .hero__grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); align-items: center; gap: var(--space-lg); }
   .escena-hero { margin-inline: 0; }
   .bucle3d { top: 0; width: 100%; }
-  .bucle3d__ctl { right: 0; }
-  .avance { width: 11rem; margin: 52% 0 0 auto; }
+  .bucle3d__ctl { left: auto; right: 0; }
+  .avance { width: 14rem; margin: 52% 0 0 auto; }
 }
 @media (min-width: 1024px) {
   .hero { display: flex; align-items: center; min-height: min(88svh, 820px); padding-top: var(--space-xl); }
@@ -281,30 +296,55 @@ h2 {
     justify-self: end; width: min(44rem, calc(100% + 12rem));
     margin-right: calc(-1 * clamp(0px, (100vw - 78rem) / 2, 4rem));
   }
-  .avance { width: 18.5rem; margin-top: 20%; }
+  .avance { width: clamp(13rem, (100svh - 24rem) * .5625, 18.5rem); margin-top: clamp(0px, 100svh - 820px, 6rem); }
+}
+
+/* Portátil con pantalla baja: el titular se ajusta al alto para que el botón de WhatsApp quepa entero */
+@media (min-width: 1024px) and (max-height: 800px) {
+  .hero { padding-top: var(--space-lg); }
+  .hero h1 { font-size: clamp(3.25rem, min(10svh, 1.2rem + 5.2vw), 5rem); }
+}
+
+/* Entre 1024 y 1199 el anillo se metía debajo del titular */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .escena-hero { width: calc(100% + 6rem); }
 }
 
 /* Cinta 3D entre la primera pantalla y la pista V1 (cruza el corte; el 20 % de arriba y de abajo es transparente) */
 .cinta {
-  position: absolute; z-index: 3; top: 0; left: 50%;
-  width: max(110vw, 900px); translate: -50% -50%; pointer-events: none;
+  position: absolute; z-index: 3; top: 0; left: 0; right: 0;
+  display: flex; justify-content: center; overflow-x: clip;
+  translate: 0 -50%; pointer-events: none;
 }
-.cinta img { width: 100%; height: auto; }
+.cinta img { flex: none; width: max(120vw, 900px); max-width: none; height: auto; }
 #v1 { padding-top: max(140px, calc(var(--corte) + 12.5vw)); }
 
 /* Pistas V1 y V2: carruseles */
-.pista__ctl { display: flex; gap: var(--space-sm); justify-content: flex-end; margin-bottom: var(--space-sm); }
+.pista__ctl { display: flex; align-items: center; gap: var(--space-sm); justify-content: flex-end; margin-bottom: var(--space-sm); }
+.pista__prog { display: flex; flex: 1 1 0; gap: 4px; min-width: 0; max-width: 30rem; margin-right: auto; }
+.pista__prog span {
+  flex: 1; height: 10px; border-radius: 2px; background: var(--color-fondo-hondo);
+  transition: background-color .2s ease;
+}
+.pista__prog span.es-vista { background: var(--color-azul-claro); }
+.pista__num { min-width: 6rem; text-align: right; color: var(--color-tinta-suave); font-size: var(--texto-min); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .carrusel__vp {
   /* La pista sangra hasta el borde derecho de la ventana, también cuando el contenedor tiene ancho máximo */
   --sangrado: calc(var(--gutter) + max(0px, (100vw - 78rem) / 2));
   margin: -24px calc(-1 * var(--sangrado)) -24px -12px;
   padding: 40px var(--sangrado) 40px 12px;
-  overflow-x: auto; overscroll-behavior-x: contain;
+  /* overflow-y oculto: con 2 px de sobra en vertical, la pista se quedaba con la rueda del ratón */
+  overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory; scroll-padding-left: 12px;
   scrollbar-width: thin; scrollbar-color: var(--color-tinta-suave) transparent;
 }
 .carrusel__vp:focus-visible { outline-offset: -3px; }
 .carrusel__lista { display: flex; gap: var(--space-md); width: max-content; min-width: 100%; }
+@media (hover: hover) and (pointer: fine) {
+  .carrusel__vp.es-arrastrable { cursor: grab; -webkit-user-select: none; user-select: none; }
+}
+.carrusel__vp.arrastrando, .carrusel__vp.arrastrando * { cursor: grabbing !important; }
+.carrusel__vp.arrastrando { scroll-snap-type: none; }
 
 /* Tarjeta de vídeo: un clip inclinado; en hover o con foco dentro se endereza y sube */
 .tarjeta {
@@ -314,7 +354,7 @@ h2 {
   background: var(--tarjeta-video-background-color); color: var(--tarjeta-video-text-color);
   border: 2px solid var(--tarjeta-video-border-color); border-radius: var(--tarjeta-video-rounded);
   rotate: calc(var(--r) * var(--recto)); translate: 0 calc(var(--y) + var(--alza));
-  transition: translate .2s ease, rotate .2s ease, background-color .2s ease;
+  transition: translate .2s ease, rotate .2s ease, background-color .2s ease, border-color .2s ease;
 }
 .tarjeta:hover, .tarjeta:focus-within {
   --recto: 0; --alza: -6px;
@@ -336,6 +376,15 @@ h2 {
   background: var(--color-coral); color: var(--color-fondo-hondo); border-radius: var(--radius-punto);
 }
 .tarjeta__play svg { width: 24px; height: 24px; fill: currentColor; translate: 2px 0; }
+.tarjeta__play { transition: opacity .2s ease, scale .2s var(--sale); }
+.tarjeta__previa { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .25s ease; pointer-events: none; }
+.con-previa .tarjeta__previa { opacity: 1; }
+.con-previa .tarjeta__play { opacity: 0; }
+.con-previa .tarjeta__foto::after {
+  content: "Sin sonido"; position: absolute; left: 10px; bottom: 10px; padding: 2px 10px;
+  background: var(--color-fondo-hondo); color: var(--color-tinta); border-radius: var(--radius-punto);
+  font-size: var(--texto-min); font-weight: 600; line-height: 1.5;
+}
 .dur {
   position: absolute; right: 10px; bottom: 10px; padding: 2px 10px;
   background: color-mix(in srgb, var(--color-fondo-hondo) 90%, transparent); color: var(--color-tinta);
@@ -360,6 +409,15 @@ h2 {
 .tarjeta .boton--linea:hover { color: var(--color-fondo-hondo); translate: none; }
 .tarjeta .boton--linea:hover::before { background: var(--color-coral); border-color: var(--color-coral); }
 .tarjeta .boton--linea::after { content: ""; position: absolute; inset: 0; }
+
+/* Celular: las tarjetas encajan al centro y la del centro se endereza y se marca */
+.tarjeta.es-centro { --recto: 0; --alza: -6px; background: var(--tarjeta-video-hover-background-color); border-color: var(--tarjeta-video-hover-border-color); }
+#v1 .tarjeta.es-centro { --y: 0px; }
+.tarjeta.es-centro .tarjeta__play { scale: 1.12; }
+@media (max-width: 639px) {
+  #v1 .carrusel__vp { scroll-padding-left: 0; }
+  #v1 .tarjeta { scroll-snap-align: center; }
+}
 
 /* V1: el h2 y el lead en columnas distintas desde 1024 */
 @media (min-width: 1024px) {
@@ -407,11 +465,19 @@ h2 {
 }
 /* Placa coral detrás de la escena (la pieza inclinada es el ::before; la escena no se inclina) */
 .ab__escena::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: var(--color-coral); border-radius: var(--radius-clip); translate: 24px 24px; rotate: -4deg;
+  content: ""; position: absolute; inset: 16px 0 24px; z-index: -1; pointer-events: none;
+  background: var(--color-coral); border-radius: var(--radius-clip); translate: 22px 0; rotate: -4deg;
 }
 .ab__escena video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: var(--color-fondo-hondo); border-radius: var(--radius-clip); pointer-events: none; }
 .ab__despues { clip-path: inset(0 0 0 var(--pos) round 0 var(--radius-clip) var(--radius-clip) 0); }
+/* Sin JavaScript no hay cabezal: el antes y el después van lado a lado, cada uno con los controles del navegador */
+@media (scripting: none) {
+  .ab__escena { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-sm); aspect-ratio: auto; background: none; }
+  .ab__escena video { position: static; height: auto; aspect-ratio: 9 / 16; pointer-events: auto; }
+  .ab__despues { clip-path: none; }
+  .ab__linea { display: none; }
+  .bucle3d::-webkit-media-controls { display: none !important; }
+}
 .ab__linea { position: absolute; top: 0; bottom: 0; left: var(--pos); width: var(--cabezal-width); margin-left: -1px; background: var(--cabezal-background-color); pointer-events: none; }
 .ab__asa {
   position: absolute; top: 50%; left: clamp(22px, var(--pos), calc(100% - 22px));
@@ -436,11 +502,6 @@ h2 {
 }
 .ab__estado--error { border-color: var(--color-coral); }
 .ab__controles { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-sm); margin-top: var(--space-md); }
-/* Cabezal 3D: decorativo, solapa el borde derecho de la escena sin tapar los chips ni el asa */
-.ab__3d {
-  position: absolute; z-index: 1; top: 64px; left: calc(min(100% - 28px, 22rem) - 40px);
-  width: 72px; height: auto; rotate: 6deg; filter: var(--sombra-3d); pointer-events: none;
-}
 .ab__lado h3 {
   margin: 0 0 var(--space-md); color: var(--color-tinta-suave);
   font-family: var(--f-body); font-size: var(--texto-min); font-weight: 600; letter-spacing: var(--font-label-letter-spacing); text-transform: uppercase;
@@ -461,14 +522,12 @@ h2 {
 .ab__pie strong { color: var(--color-tinta); }
 @media (min-width: 640px) {
   .ab__col { width: min(100%, 22rem); margin-inline: auto; }
-  .ab__3d { left: calc(50% + 11rem - 40px); }
   .ab__lado { width: min(100%, 34rem); margin-inline: auto; }
 }
 @media (min-width: 1024px) {
   .ab__layout { grid-template-columns: 22rem minmax(0, 1fr); column-gap: 5rem; align-items: start; }
   .ab__col { width: 22rem; margin-inline: 0; }
   .ab__lado { width: auto; margin-inline: 0; }
-  .ab__3d { width: 120px; top: 22%; left: calc(22rem - 48px); }
   .ab__lado li:nth-child(2) { --x: 8%; }
   .ab__lado li:nth-child(3) { --x: 20%; }
 }
@@ -536,7 +595,7 @@ h2 {
 .pasos li:nth-child(3) { --x: 24px; }
 .pasos li:nth-child(4) { --x: 36px; }
 .como__3d {
-  position: absolute; z-index: -1; top: -48px; right: 4px;
+  position: absolute; z-index: -1; top: -48px; right: 18px;
   width: 150px; height: auto; rotate: 8deg; filter: var(--sombra-3d); pointer-events: none;
 }
 @media (min-width: 640px) {
@@ -554,17 +613,26 @@ h2 {
   .pasos li:nth-child(4) { --x: 144px; }
 }
 
-/* Quién edita: párrafos escalonados */
-.texto-largo { display: grid; gap: var(--space-md); max-width: 40rem; }
-.texto-largo p { max-width: 38rem; }
-.texto-largo p:first-child { font-size: 1.5rem; line-height: 1.4; }
-.texto-largo p:nth-child(n+2) { margin-left: 24px; }
+/* Quién edita: tres clips sobre una línea de tiempo (vertical en celular, horizontal en PC) */
+.linea { position: relative; display: grid; gap: var(--space-lg); max-width: 40rem; margin: 0; padding: 0 0 0 28px; }
+.linea::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 0; width: 3px; background: var(--color-superficie-alta); }
+.linea li { position: relative; --clip: var(--color-azul); }
+.linea li:nth-child(2) { --clip: var(--color-coral); }
+.linea li:nth-child(3) { --clip: var(--color-tinta); }
+.linea li::before {
+  content: ""; position: absolute; left: -28px; top: 10px; width: 15px; height: 16px;
+  background: var(--clip); clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.linea__tiempo {
+  display: inline-block; margin: 0 0 12px; padding: 4px 14px;
+  background: var(--clip); color: var(--color-fondo-hondo); border-radius: var(--radius-control);
+  font-family: var(--f-display); font-size: 1.5rem; line-height: 1.3; letter-spacing: .04em; text-transform: uppercase;
+}
 @media (min-width: 1024px) {
-  .texto-largo { max-width: none; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 40px; }
-  .texto-largo p:nth-child(n+2) { margin-left: 0; }
-  .texto-largo p:nth-child(1) { grid-column: 1 / 8; grid-row: 1; }
-  .texto-largo p:nth-child(2) { grid-column: 6 / 13; grid-row: 2; margin-top: 32px; }
-  .texto-largo p:nth-child(3) { grid-column: 2 / 9; grid-row: 3; }
+  .linea { max-width: none; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 40px; padding: 32px 0 0; }
+  .linea::before { left: 0; right: 0; top: 6px; bottom: auto; width: auto; height: 3px; }
+  .linea li::before { left: 0; top: -32px; }
+  .linea li { font-size: 1.25rem; }
 }
 
 /* Cierre: banda azul con texto oscuro y la lente 3D */
@@ -607,11 +675,13 @@ h2 {
 .pie { padding-block: calc(var(--corte) + var(--space-lg)) var(--space-lg); color: var(--color-tinta-suave); font-size: 1rem; }
 .pie .cont { display: grid; gap: var(--space-sm) 40px; }
 .pie p { max-width: 60rem; }
-.pie p:first-child { font-family: var(--f-display); font-size: 1.5rem; line-height: 1.2; letter-spacing: .02em; color: var(--color-tinta); }
+.pie__nombre { font-family: var(--f-display); font-size: 1.5rem; line-height: 1.2; letter-spacing: .02em; color: var(--color-tinta); }
+.pie__x { color: var(--color-azul); }
+.pie__sitio { display: inline-flex; align-items: center; min-height: 44px; }
 .pie a { color: var(--color-tinta); }
 @media (min-width: 1024px) {
   .pie .cont { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
-  .pie p:first-child { grid-row: span 2; }
+  .pie__firma { grid-row: span 2; }
 }
 
 /* Visor */
@@ -625,25 +695,58 @@ h2 {
 .visor__titulo { font-family: var(--f-body); font-size: var(--texto-min); font-weight: 600; letter-spacing: .04em; margin: 0; min-width: 0; }
 .visor__marco { position: relative; display: grid; place-items: center; background: var(--color-fondo-hondo); }
 .visor video { background: var(--color-fondo-hondo); object-fit: contain; max-width: 100%; }
-.visor[data-formato="vertical"] video { height: min(76dvh, 50rem); aspect-ratio: 9 / 16; width: auto; }
-.visor[data-formato="horizontal"] video { width: min(calc(100vw - 28px), 62rem); aspect-ratio: 16 / 9; height: auto; max-height: 76dvh; }
+.visor[data-formato="vertical"] video { height: min(76dvh, 100dvh - 170px, 50rem); aspect-ratio: 9 / 16; width: auto; }
+.visor[data-formato="horizontal"] video { width: min(calc(100vw - 28px), 62rem); aspect-ratio: 16 / 9; height: auto; max-height: min(76dvh, 100dvh - 170px); }
+/* Las barras no ensanchan el visor: su ancho lo pone el vídeo */
+.visor { min-width: min(23rem, calc(100vw - 24px)); }
+.visor__barra, .visor__nav { contain: inline-size; }
+.visor__nav { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); padding: 6px; border-top: 2px solid var(--color-superficie-alta); }
+.visor__paso { display: inline-flex; align-items: center; gap: 4px; padding: 8px 12px; }
+.visor__paso svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.visor__pos { font-size: var(--texto-min); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .visor__msg {
   position: absolute; inset: auto 12px 56px 12px; padding: 8px 12px; margin: 0;
   background: var(--color-fondo-hondo); border: 2px solid var(--color-superficie-alta); border-radius: var(--radius-control); font-size: 1rem; line-height: 1.35;
 }
 .visor__error { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-md); padding: var(--space-md); text-align: center; background: var(--color-fondo-hondo); }
 .visor__error p { max-width: 24rem; }
+@media (max-width: 359px) {
+  .visor__nav { gap: 4px; padding-inline: 4px; }
+  .visor__paso { padding-inline: 6px; letter-spacing: .02em; }
+}
+/* Celular acostado (poco alto): Anterior y Siguiente a los lados, para no quitarle alto al vídeo */
+@media (max-height: 500px) and (min-width: 560px) {
+  .visor[open] { display: grid; grid-template-columns: auto auto auto; }
+  .visor__barra { grid-column: 1 / -1; }
+  .visor__marco { grid-area: 2 / 2; }
+  .visor__nav { display: contents; }
+  .visor__paso { align-self: center; flex-direction: column; margin-inline: 6px; }
+  .visor__paso[data-anterior] { grid-area: 2 / 1; }
+  .visor__paso[data-siguiente] { grid-area: 2 / 3; flex-direction: column-reverse; }
+  .visor__pos { grid-area: 2 / 3; align-self: end; justify-self: center; padding-bottom: 8px; }
+  .visor[data-formato="vertical"] video { height: min(76dvh, 100dvh - 90px); }
+  .visor[data-formato="horizontal"] video { width: min(100vw - 270px, (100dvh - 90px) * 16 / 9, 62rem); max-height: none; }
+}
 
 /* Movimiento: solo sin preferencia de movimiento reducido; lo ligado al scroll, solo si el navegador lo soporta */
 @keyframes pinta { from { scale: 0 1; } }
 @keyframes visor-entra { from { opacity: 0; scale: .96; } }
-@keyframes cinta-corre { from { translate: -5vw 0; } to { translate: 5vw 0; } }
+@keyframes cinta-corre { from { translate: -9vw 0; } to { translate: 9vw 0; } }
+@keyframes cabezal-avanza { to { transform: scaleX(1); } }
 @keyframes tarjeta-entra { from { rotate: min(var(--r) + 4deg, 3deg); } }
 @keyframes numeral-luz { from { opacity: 0; } to { opacity: 1; } }
 @keyframes lente-gira { from { rotate: -8deg; } to { rotate: 8deg; } }
 @media (prefers-reduced-motion: no-preference) {
   .hero .resalta::before { animation: pinta 700ms 350ms cubic-bezier(.65, 0, .35, 1) both; }
   .visor[open] { animation: visor-entra 180ms ease-out; }
+  /* Entradas tipo corte: las clases las pone app.js solo a lo que está por debajo de la pantalla */
+  .corte { opacity: 0; translate: -40px 0; }
+  h2.corte { opacity: 1; translate: none; clip-path: inset(-20% 100% -20% -4%); }
+  .corte-entra { transition: opacity .35s var(--sale), translate .45s var(--sale), clip-path .6s var(--barre); }
+  h2.corte-entra { clip-path: inset(-20% -6% -20% -4%); }
+  @supports (animation-timeline: scroll()) {
+    .cab::after { animation: cabezal-avanza linear both; animation-timeline: scroll(root); }
+  }
   @supports (animation-timeline: view()) {
     .cinta img { animation: cinta-corre linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
     #v1 .tarjeta { animation: tarjeta-entra linear both; animation-timeline: view(inline); animation-range: entry 0% entry 100%; }
@@ -659,4 +762,8 @@ h2 {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
   .bucle3d__ctl { display: none; }
+}
+
+@media print {
+  .corte { opacity: 1 !important; translate: none !important; clip-path: none !important; }
 }
